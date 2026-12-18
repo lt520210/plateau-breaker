@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlateauBreaker — AI Coach for Hevy</title>
+<meta name="description" content="PlateauBreaker analyzes your Hevy training, detects plateaus, explains why you stalled, and writes your next session back to Hevy.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">📈</div>
+    <div>
+      <h1>PlateauBreaker</h1>
+      <p>AI Coach for Hevy</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="mode-badge" class="badge badge-demo">Demo data</span>
+    <button id="btn-connect" class="btn btn-primary">Connect Hevy</button>
+  </div>
+</header>
+
+<div id="banner" class="banner hidden" role="status"></div>
+
+<main>
+  <section class="hero card">
+    <div class="hero-text">
+      <h2 id="hero-headline">Your bench has stalled. Here's exactly why — and what to do next.</h2>
+      <p id="hero-sub">PlateauBreaker reads your Hevy history, detects plateaus lift-by-lift, explains the evidence, and generates your next session — then writes it back to Hevy as a routine.</p>
+      <div class="hero-cta">
+        <button id="btn-generate" class="btn btn-primary btn-lg">⚡ Generate my next session</button>
+        <button id="btn-how" class="btn btn-ghost">How it works</button>
+      </div>
+    </div>
+    <div class="stat-grid" id="stat-grid"></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <h3>Estimated 1RM trend</h3>
+        <select id="exercise-select" aria-label="Choose exercise"></select>
+      </div>
+      <div id="chart-e1rm" class="chart"></div>
+      <div id="exercise-meta" class="meta-row"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Weekly training volume</h3><span class="hint">kg lifted / week</span></div>
+      <div id="chart-volume" class="chart"></div>
+      <div id="volume-meta" class="meta-row"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>Lift-by-lift plateau scan</h3><span class="hint">Epley e1RM · last 4 sessions vs prior best</span></div>
+    <div class="table-wrap">
+      <table id="lift-table">
+        <thead><tr>
+          <th>Lift</th><th>Status</th><th>Best e1RM</th><th>Last top set</th>
+          <th>Δ last 4 sessions</th><th>Trend</th><th>Sessions</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head"><h3>🤖 Coach recommendations</h3><span class="hint">evidence first, then action</span></div>
+      <div id="recs"></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-head"><h3>Muscle balance</h3><span class="hint">sets / week · last 4 weeks</span></div>
+        <div id="muscle-balance"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Consistency</h3><span class="hint">last 16 weeks</span></div>
+        <div id="heatmap" class="heatmap"></div>
+        <div id="consistency-meta" class="meta-row"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="plan-card">
+    <div class="card-head">
+      <h3>🏋️ Your next session</h3>
+      <div class="plan-actions">
+        <button id="btn-copy-plan" class="btn btn-ghost btn-sm">Copy as text</button>
+        <button id="btn-write-hevy" class="btn btn-primary btn-sm">Write to Hevy as routine</button>
+      </div>
+    </div>
+    <div id="plan"></div>
+  </section>
+
+  <section class="card hidden" id="how-card">
+    <div class="card-head"><h3>How PlateauBreaker works</h3></div>
+    <ol class="how-list">
+      <li><strong>Connect Hevy (OAuth).</strong> We request read access to your workouts and permission to create routines. Tokens stay server-side in httpOnly cookies; the client secret never reaches your browser.</li>
+      <li><strong>We analyze every lift.</strong> For each exercise we compute estimated 1RM (Epley) per session, weekly volume, muscle-group set balance, and consistency.</li>
+      <li><strong>Plateau detection.</strong> A lift is flagged when its best e1RM over the last 4 sessions hasn't beaten the prior best — with the trend slope shown as evidence, not a black box.</li>
+      <li><strong>Coach engine.</strong> Stalled lifts get a deload + variation swap + double-progression rebuild; regressing lifts get a fatigue intervention; progressing lifts get a simple +2.5 kg push. Every recommendation shows its reasoning.</li>
+      <li><strong>One-click write-back.</strong> The generated session is pushed to Hevy via <code>POST /v1/routines</code>, ready in your app. In Demo mode you can copy it as text instead.</li>
+    </ol>
+    <p class="hint">No Hevy account handy? The full experience above runs on 16 weeks of realistic demo data — every chart, recommendation and the plan generator are live.</p>
+  </section>
+</main>
+
+<footer>
+  <p>PlateauBreaker — built for Hevy Labs · Not affiliated with Hevy · Your data is processed in your browser and via a thin OAuth proxy; nothing is stored.</p>
+</footer>
+
+<script src="analytics.js"></script>
+<script src="demo-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
