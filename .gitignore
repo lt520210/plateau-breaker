@@ -1,0 +1,16 @@
+# Secrets — never commit real values (see .dev.vars.example for placeholders)
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# Dependencies & tooling
+node_modules/
+.wrangler/
+
+# Deployment packages (built locally, uploaded to Cloudflare dashboard)
+*.zip
+
+# OS noise
+.DS_Store
+.keys/

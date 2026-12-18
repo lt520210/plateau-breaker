@@ -1,0 +1,10 @@
+# Cloudflare Pages project config for PlateauBreaker.
+# Deploy:  npx wrangler pages deploy public --project-name plateau-breaker
+# Secrets are NOT stored here. Set them in the Cloudflare dashboard
+# (Pages project > Settings > Environment variables) or via:
+#   npx wrangler pages secret put HEVY_CLIENT_ID
+#   npx wrangler pages secret put HEVY_CLIENT_SECRET
+#   npx wrangler pages secret put HEVY_REDIRECT_URI
+name = "plateau-breaker"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"

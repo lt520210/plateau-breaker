@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local `wrangler pages dev`. Never commit real values.
+HEVY_CLIENT_ID=
+HEVY_CLIENT_SECRET=
+HEVY_REDIRECT_URI=http://localhost:8788/api/oauth/callback
